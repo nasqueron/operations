@@ -49,6 +49,7 @@ web_domains:
 web_static_sites:
   dereckson.be:
     - assets
+    - gear
   nasqueron.org:
     - www
     - assets
@@ -134,6 +135,7 @@ web_php_sites:
 nginx_vhosts:
   dereckson.be:
     - assets
+    - gear
     - hg
     - www
 
