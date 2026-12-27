@@ -32,6 +32,18 @@ variable "secret_id_bound_cidrs" {
   default     = []
 }
 
+variable "token_no_default_policy" {
+  description = "Omit the default policy from issued tokens"
+  type        = bool
+  default     = false
+}
+
+variable "token_num_uses" {
+  description = "Maximum uses per issued token (0 means unlimited)"
+  type        = number
+  default     = 0
+}
+
 variable "token_ttl" {
   description = "Default token TTL for the AppRole"
   type        = number

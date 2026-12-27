@@ -14,11 +14,13 @@
 resource "vault_approle_auth_backend_role" "this" {
   backend = "approle"
 
-  role_name             = var.role_name
-  secret_id_bound_cidrs = var.secret_id_bound_cidrs
-  token_policies        = var.policies
-  token_ttl             = var.token_ttl
-  token_max_ttl         = var.token_max_ttl
+  role_name               = var.role_name
+  secret_id_bound_cidrs   = var.secret_id_bound_cidrs
+  token_policies          = var.policies
+  token_no_default_policy = var.token_no_default_policy
+  token_num_uses          = var.token_num_uses
+  token_ttl               = var.token_ttl
+  token_max_ttl           = var.token_max_ttl
 }
 
 data "vault_approle_auth_backend_role_id" "this" {
