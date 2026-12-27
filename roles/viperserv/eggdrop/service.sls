@@ -16,6 +16,9 @@
   file.managed:
     - source: salt://roles/viperserv/eggdrop/files/rc/eggdrop
     - mode: 755
+    - template: jinja
+    - context:
+        has_duid: {{ salt["node.has_duid"]() }}
 {% endif %}
 
 #   -------------------------------------------------------------

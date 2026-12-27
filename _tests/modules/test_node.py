@@ -83,6 +83,24 @@ class Testinstance(unittest.TestCase, salt_test_case.SaltTestCase):
         self.grains["id"] = "entwash"
         self.assertEqual(["Air"], node.filter_by_name("items_by_name_with_star"))
 
+    def test_has_duid(self):
+        interface = self.pillar["nodes"]["egladil"]["network"]["interfaces"]["public"]
+        interface["ipv6"] = {}
+        interface["flags"] = ["ipv6_dhcp_duid"]
+
+        self.assertTrue(node.has_duid())
+        self.assertFalse(node.has_duid("entwash"))
+
+    def test_no_duid_without_flags(self):
+        interface = self.pillar["nodes"]["egladil"]["network"]["interfaces"]["public"]
+        interface["ipv6"] = {}
+        self.assertFalse(node.has_duid())
+
+    def test_no_duid_without_ipv6(self):
+        interface = self.pillar["nodes"]["egladil"]["network"]["interfaces"]["public"]
+        interface["flags"] = ["ipv6_dhcp_duid"]
+        self.assertFalse(node.has_duid())
+
     def test_get_ipv6_list(self):
         self.grains["ipv6"] = [
             "::1",

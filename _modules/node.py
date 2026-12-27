@@ -247,6 +247,15 @@ def has_interface_flag(flag, nodename=None):
     )
 
 
+def has_duid(nodename=None):
+    """Return whether the node has an IPv6 interface flagged ipv6_dhcp_duid."""
+    interfaces = _get_property("network:interfaces", nodename, {})
+    return any(
+        "ipv6" in interface and "ipv6_dhcp_duid" in interface.get("flags", [])
+        for interface in interfaces.values()
+    )
+
+
 def get_ipv6_list():
     """
     A function to get a list of IPv6, enclosed by [].

@@ -1,6 +1,8 @@
 #!/bin/sh
 
 # PROVIDE: dhclient6
+# REQUIRE: NETWORKING
+# BEFORE: SERVERS
 # KEYWORD: shutdown
 
 #   -------------------------------------------------------------

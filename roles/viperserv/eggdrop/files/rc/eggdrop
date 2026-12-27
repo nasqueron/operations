@@ -1,7 +1,9 @@
 #!/bin/sh
 
 # PROVIDE: eggdrop
-# REQUIRE: mysql
+{% if has_duid -%}
+# REQUIRE: dhclient6
+{% endif %}
 
 #   -------------------------------------------------------------
 #   Eggdrop RC script
@@ -18,7 +20,7 @@
 #       and will be lost if the state is redeployed.
 #   </auto-generated>
 
-# Add the following line to /etc/rc.conf to enable mysql:
+# Add the following line to /etc/rc.conf to enable eggdrop:
 # eggdrop_(instance_)?enable (bool):	Set to "NO" by default.
 #			Set it to "YES" to enable eggdrop.
 # eggdrop_(instance_)?pidfile (str): Custom PID file path and name.
